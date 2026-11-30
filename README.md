@@ -1,4 +1,4 @@
-﻿![Скриншот игры](game.png)
+﻿![Скриншот игры](Minesweeper/game.png)
 
 Classic **Minesweeper** — the game you remember from old Windows — re-implemented
 in modern .NET.
