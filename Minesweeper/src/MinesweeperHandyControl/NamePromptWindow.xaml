@@ -1,0 +1,31 @@
+<handy:Window x:Class="MinesweeperHandyControl.NamePromptWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:handy="https://handyorg.github.io/handycontrol"
+        Title="Новый рекорд!"
+        Width="300"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Icon="{x:Null}">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Введите ваше имя:" Margin="0,0,0,5" />
+
+        <!-- TextBox со стилем HandyControl (Watermark — фирменная возможность пакета) -->
+        <TextBox x:Name="NameBox" Grid.Row="1" Height="28" Margin="0,5,0,20"
+                 Text="Игрок" handy:InfoElement.Placeholder="Введите имя игрока"
+                 VerticalContentAlignment="Center" />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="OK" Width="80" Height="28" Margin="0,0,10,0" IsDefault="True" Click="OnOkClick" />
+            <Button Content="Отмена" Width="80" Height="28" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</handy:Window>

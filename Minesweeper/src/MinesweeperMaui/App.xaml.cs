@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
-namespace MinesweeperMaui;
+﻿namespace MinesweeperMaui;
 
 public partial class App : Application
 {
@@ -12,7 +10,7 @@ public partial class App : Application
 	protected override Window CreateWindow(IActivationState? activationState)
 	{
 		// Окно болванки: заголовок и иконка в заголовке (Windows)
-		var window = new Window(new AppShell())
+		var window = new Window(new NavigationPage(new MainPage()))
 		{
 			Title = "Сапёр",
 			Width = 800,

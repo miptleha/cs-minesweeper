@@ -1,20 +1,29 @@
-using Terminal.Gui.App;           // Application, IApplication, MessageBox
-using Terminal.Gui.Configuration; // ConfigurationManager
-using Terminal.Gui.ViewBase;      // View, Pos, Dim
-using Terminal.Gui.Views;         // Window, Label, Button, ...
+// Точка входа Terminal.Gui v2: instance-lifecycle (Application.Create().Run[T]()).
+using Terminal.Gui.App;
+using Terminal.Gui.Configuration;
+using Terminal.Gui.ViewBase;
+using MinesweeperTerminalGui;
 
 ThemeManager.Theme = "TurboPascal 5";
 
-// INSTANCE lifecycle — not static Init/Run/Shutdown:
-Application.Create ().Run<MainWindow> ().Dispose ();
+using IApplication app = Application.Create();
 
-internal sealed class MainWindow : Window   // bordered root; use `Runnable` for borderless
+// В v2 Create() только создаёт контекст — обязательна инициализация до Run.
+app.Init();
+
+// Главное окно создаётся вручную: к нему подключается секундный таймер.
+var main = new MainWindow();
+
+// Таймер: раз в секунду обновляем LED-таймер, пока окно работает.
+object? timeout = app.AddTimeout(TimeSpan.FromSeconds(1), () =>
 {
-    public MainWindow ()
-    {
-        Title = "Сапёр (Esc to quit)";
-        Button b = new () { Text = "_OK", X = Pos.Center (), Y = Pos.Center () };
-        b.Accepted += (_, _) => App!.RequestStop ();
-        Add (b);
-    }
+    main.OnTick();
+    app.LayoutAndDraw(false);
+    return true; // повторять
+});
+
+app.Run(main);
+if (timeout is not null)
+{
+    app.RemoveTimeout(timeout);
 }

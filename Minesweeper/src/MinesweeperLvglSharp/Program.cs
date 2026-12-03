@@ -1,25 +1,27 @@
-﻿using LVGLSharp.Forms;
+using LVGLSharp.Forms;
+using MinesweeperCore.Domain;
 
-namespace MinesweeperLvglSharp
+namespace MinesweeperLvglSharp;
+
+internal static class Program
 {
-    /// <summary>Точка входа болванки: окно появится на фазе реализации фреймворка (§6.x).</summary>
-    internal static class Program
+    [STAThread]
+    private static void Main()
     {
-        [STAThread]
-        private static void Main(string[] args)
-        {
-            // Проверка загрузки embedded-ассета (DoD болванки).
-            try
-            {
-                _ = Assets.GetPng("smiley");
-            }
-            catch
-            {
-                // Ассет не вшит — для болванки не критично.
-            }
+        // Инициализация LVGL-рантайма (регистрируется Runtime.Windows).
+        ApplicationConfiguration.Initialize();
 
-            ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm());
+        // Нативное окно пакета не меняет размер после создания, поэтому при смене
+        // уровня окно закрывается с запомненными настройками и пересоздаётся.
+        var settings = DifficultyPresets.Beginner;
+        while (true)
+        {
+            var form = new MainForm(settings);
+            Application.Run(form);
+
+            if (form.NextSettings is not GameSettings next)
+                break; // окно закрыто (Выход/крестик) — выходим
+            settings = next;
         }
     }
 }

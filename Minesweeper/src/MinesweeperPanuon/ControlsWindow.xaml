@@ -1,0 +1,24 @@
+<ui:WindowX x:Class="MinesweeperPanuon.ControlsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+        xmlns:local="clr-namespace:MinesweeperPanuon"
+        Title="Управление"
+        Width="420"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        ui:WindowXCaption.MinimizeButtonStyle="{StaticResource HiddenCaptionButtonStyle}"
+        ui:WindowXCaption.MaximizeButtonStyle="{StaticResource HiddenCaptionButtonStyle}">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <!-- Текст управления; Esc закрывает окно через кнопку «ОК» (IsCancel) -->
+        <TextBlock Grid.Row="0" Text="{x:Static local:ControlsWindow.HelpText}" TextWrapping="Wrap" />
+        <Button Grid.Row="1" Content="OK" Width="80" Height="28" Margin="0,12,0,0"
+                HorizontalAlignment="Right" IsDefault="True" IsCancel="True" />
+    </Grid>
+</ui:WindowX>

@@ -1,27 +1,21 @@
-﻿
 using Hawkynt.NativeForms;
 using Hawkynt.NativeForms.Backends;
 using Hawkynt.NativeForms.Backends.Windows;
 
 namespace MinesweeperNativeForms
 {
-    /// <summary>Точка входа болванки: окно появится на фазе реализации фреймворка (§6.x).</summary>
+    /// <summary>Точка входа: регистрация Win32-бэкенда и запуск главного окна.</summary>
     internal static class Program
     {
         [STAThread]
         private static void Main(string[] args)
         {
-            // Проверка загрузки embedded-ассета (DoD болванки).
-            try
-            {
-                _ = Assets.GetPng("smiley");
-            }
-            catch
-            {
-                // Ассет не вшит — для болванки не критично.
-            }
+            var backend = new Win32Backend();
+            BackendRegistry.Register(backend);
 
-            BackendRegistry.Register(new Win32Backend());
+            // Кэш ассетов создаёт IImage через backend.CreateImage.
+            Assets.Init(backend);
+
             Application.Run(new MainForm());
         }
     }

@@ -1,32 +1,110 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photino for .NET Demo</title>
-    <link rel="stylesheet" href="assets/main.css" />
+    <title>Сапёр</title>
+    <style>
+        /* Photino — веб-вью: вся разметка главного окна. */
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; background: #F0F0F0; font-family: 'Segoe UI', sans-serif; }
+        body { padding: 8px; }
+        .menubar { display: flex; gap: 4px; height: 26px; align-items: center; }
+        .menu { position: relative; }
+        .menu > button {
+            background: none; border: none; font-size: 14px; padding: 3px 10px;
+            cursor: default; font-family: inherit;
+        }
+        .menu > button:hover { background: #D8E4F8; }
+        .dropdown {
+            display: none; position: absolute; top: 100%; left: 0; z-index: 50;
+            background: white; border: 1px solid #A0A0A0; min-width: 200px;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.2); padding: 2px 0;
+        }
+        .menu.open .dropdown { display: block; }
+        .dropdown .item {
+            padding: 4px 24px; font-size: 14px; cursor: default; white-space: nowrap;
+        }
+        .dropdown .item:hover { background: #D8E4F8; }
+        .dropdown .sep { border-top: 1px solid #D0D0D0; margin: 2px 0; }
+
+        .toppanel {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 6px; padding: 6px 8px; background: #C0C0C0;
+            border: 2px inset #DFDFDF;
+        }
+        .led { display: flex; background: black; height: 32px; }
+        .led img { width: 24px; height: 32px; display: block; }
+        #smiley {
+            width: 32px; height: 32px; padding: 0; border: 2px outset #DFDFDF;
+            background: #C0C0C0; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        #smiley:active { border-style: inset; }
+        #smiley img { width: 28px; height: 28px; }
+
+        #board { margin-top: 6px; display: grid; }
+        #board img.cell { width: 24px; height: 24px; display: block; }
+
+        /* Оверлей ввода имени (модальных окон в Photino нет) */
+        #promptOverlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 100;
+            align-items: center; justify-content: center;
+        }
+        #promptOverlay.visible { display: flex; }
+        #promptBox {
+            background: #F0F0F0; border: 2px outset #DFDFDF; padding: 14px;
+            display: flex; flex-direction: column; gap: 10px; width: 280px;
+        }
+        #promptBox label { font-size: 14px; }
+        #playerName { font-size: 14px; padding: 4px; }
+        .promptButtons { display: flex; justify-content: flex-end; gap: 8px; }
+        .promptButtons button { width: 80px; height: 28px; }
+    </style>
 </head>
 <body>
-    <img src="assets/photino-logo-full.png" alt="Photino" class="logo center" />
+    <div class="menubar">
+        <div class="menu" id="menuGame">
+            <button>Игра</button>
+            <div class="dropdown">
+                <div class="item" data-cmd="newGame">Новая игра</div>
+                <div class="sep"></div>
+                <div class="item" data-cmd="beginner">Новичок</div>
+                <div class="item" data-cmd="intermediate">Любитель</div>
+                <div class="item" data-cmd="expert">Профессионал</div>
+                <div class="sep"></div>
+                <div class="item" data-cmd="exit">Выход</div>
+            </div>
+        </div>
+        <div class="menu" id="menuHelp">
+            <button>Справка</button>
+            <div class="dropdown">
+                <div class="item" data-cmd="records">Лучшие результаты</div>
+                <div class="sep"></div>
+                <div class="item" data-cmd="controls">Управление</div>
+                <div class="sep"></div>
+                <div class="item" data-cmd="about">О программе</div>
+            </div>
+        </div>
+    </div>
 
-    <h1 class="text-center">Hello to Photino for .NET</h1>
+    <div class="toppanel">
+        <div class="led" id="mineCounter"></div>
+        <div id="smiley" title="Новая игра"><img id="smileyImg" alt=""></div>
+        <div class="led" id="timerDisplay"></div>
+    </div>
 
-    <p class="text-center">
-        This is a static HTML file with CSS and JavaScript, served from a local web root. 
-        Click on the button below to send a message to the backend. 
-        It will respond and send a message back to the UI.
-    </p>
-    <button class="primary center" onclick="callDotNet()">Call .NET</button>
+    <div id="board"></div>
 
-    <script src="app://dynamic.js"></script>
+    <div id="promptOverlay">
+        <div id="promptBox">
+            <label for="playerName">Введите ваше имя:</label>
+            <input type="text" id="playerName" value="Игрок" maxlength="32">
+            <div class="promptButtons">
+                <button id="promptOk">OK</button>
+                <button id="promptCancel">Отмена</button>
+            </div>
+        </div>
+    </div>
 
-    <script>
-        function callDotNet() {
-            window.external.sendMessage('Hi .NET! 🤖');
-        }
-
-        window.external.receiveMessage(message => alert(message));
-    </script>
+    <script src="assets/main.js"></script>
 </body>
 </html>

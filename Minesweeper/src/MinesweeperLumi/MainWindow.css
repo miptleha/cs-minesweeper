@@ -1,75 +1,190 @@
 .app {
-  --bg: #0F172A;
-  --surface: #1E293B;
-  --text: #F8FAFC;
-  --muted: #94A3B8;
-  --accent: #38BDF8;
-  --border: #334155;
-
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  background-color: #C0C0C0;
   flex-grow: 1;
-  background-color: var(--bg);
-  padding: 40px;
 }
 
-.title {
-  color: var(--text);
-  font-size: 36px;
-  font-weight: 700;
-  margin: 0px 0px 12px 0px;
-}
+/* --- Строка меню (компоненты меню в пакете нет — своё на LumiButton) --- */
 
-.subtitle {
-  color: var(--muted);
-  font-size: 16px;
-  margin: 0px 0px 0px 0px;
-}
-
-.divider {
-  width: 64px;
-  height: 2px;
-  background-color: var(--border);
-  margin: 32px 0px 32px 0px;
-  border-radius: 1px;
-}
-
-.cards {
+.menu-bar {
   display: flex;
   flex-direction: row;
-  gap: 16px;
-  margin: 0px 0px 32px 0px;
+  align-items: center;
+  height: 30px;
+  padding-left: 2px;
+  padding-right: 2px;
+  background-color: #C0C0C0;
 }
 
-.card {
+.menu {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--surface);
-  border-radius: 12px;
-  padding: 24px 32px;
+}
+
+.menu-dropdown {
+  position: absolute;
+  top: 26px;
+  left: 0px;
+  display: flex;
+  flex-direction: column;
+  background-color: #F4F4F4;
   border-width: 1px;
   border-style: solid;
-  border-color: var(--border);
-  transition-property: border-color;
-  transition-duration: 0.2s;
+  border-color: #8A8A8A;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  z-index: 100;
+  min-width: 180px;
 }
 
-.card:hover {
-  border-color: var(--accent);
+.menu-dropdown.hidden {
+  display: none;
 }
 
-.card-label {
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
+.menu-sep {
+  height: 1px;
+  background-color: #B0B0B0;
+  margin-left: 6px;
+  margin-right: 6px;
 }
 
-.hint {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 0px;
+/* --- Верхняя панель: LED-счётчики и смайлик --- */
+
+.top-panel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 48px;
+  background-color: #C0C0C0;
+}
+
+.led {
+  display: flex;
+  flex-direction: row;
+  margin-left: 10px;
+  margin-right: 10px;
+  background-color: #000000;
+}
+
+.led-digit {
+  width: 24px;
+  height: 32px;
+}
+
+.smiley-slot {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+  justify-content: center;
+  align-items: center;
+}
+
+.smiley {
+  width: 28px;
+  height: 28px;
+}
+
+/* --- Игровое поле: клетки 24×24 вплотную, без зазоров --- */
+
+.board {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+}
+
+.cell {
+  display: flex;
+  flex-direction: row;
+  width: 24px;
+  height: 24px;
+}
+
+.cell img {
+  width: 24px;
+  height: 24px;
+}
+
+/* --- Диалоги (LumiDialog) --- */
+
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  min-width: 320px;
+}
+
+.about-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  margin-left: 15px;
+}
+
+.about-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.about-line {
+  color: #1F2937;
+}
+
+.link {
+  color: #1D4ED8;
+  text-decoration: underline;
+  margin-top: 10px;
+}
+
+.dialog-buttons {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.prompt-line {
+  color: #1F2937;
+  margin-bottom: 6px;
+}
+
+/* --- Таблица рекордов --- */
+
+.rec-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.rec-row {
+  display: flex;
+  flex-direction: row;
+  height: 26px;
+  align-items: center;
+}
+
+.rec-row.head {
+  font-weight: 700;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: #8A8A8A;
+}
+
+.rec-rank {
+  width: 50px;
+}
+
+.rec-name {
+  width: 150px;
+}
+
+.rec-time {
+  width: 90px;
 }

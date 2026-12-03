@@ -1,0 +1,30 @@
+<Window x:Class="MinesweeperModernWpf.NamePromptWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
+        ui:WindowHelper.UseModernWindowStyle="True"
+        Title="Новый рекорд!"
+        Width="320"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Введите ваше имя:" Margin="0,0,0,5" />
+
+        <!-- Fluent-стиль ModernWpfUI применяется к стандартному TextBox через ThemeResources -->
+        <TextBox x:Name="NameBox" Grid.Row="1" Height="32" Margin="0,5,0,20"
+                 Text="Игрок" VerticalContentAlignment="Center" />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="OK" Width="80" Height="32" Margin="0,0,10,0" IsDefault="True" Click="OnOkClick" />
+            <Button Content="Отмена" Width="80" Height="32" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>

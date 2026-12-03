@@ -1,0 +1,58 @@
+<Window x:Class="MinesweeperMaterialDesign.RecordsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Лучшие результаты"
+        Width="360"
+        Height="280"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        KeyDown="OnKeyDown"
+        Background="{DynamicResource MaterialDesign.Brush.Background}"
+        TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
+    <!-- Таб-контрол и таблица: отдельных аналогов в пакете нет — стандартные WPF,
+         автоматически стилизованные темой MaterialDesign3.Defaults. -->
+    <TabControl Margin="5">
+        <TabItem Header="Новичок">
+            <DataGrid x:Name="BeginnerList" AutoGenerateColumns="False"
+                    IsReadOnly="True" HeadersVisibility="Column"
+                    GridLinesVisibility="All"
+                    CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False"
+                    SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding Rank}" Width="60" />
+                    <DataGridTextColumn Header="Имя" Binding="{Binding PlayerName}" Width="160" />
+                    <DataGridTextColumn Header="Время" Binding="{Binding TimeDisplay}" Width="90" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </TabItem>
+
+        <TabItem Header="Любитель">
+            <DataGrid x:Name="IntermediateList" AutoGenerateColumns="False"
+                    IsReadOnly="True" HeadersVisibility="Column"
+                    GridLinesVisibility="All"
+                    CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False"
+                    SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding Rank}" Width="60" />
+                    <DataGridTextColumn Header="Имя" Binding="{Binding PlayerName}" Width="160" />
+                    <DataGridTextColumn Header="Время" Binding="{Binding TimeDisplay}" Width="90" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </TabItem>
+
+        <TabItem Header="Профессионал">
+            <DataGrid x:Name="ExpertList" AutoGenerateColumns="False"
+                    IsReadOnly="True" HeadersVisibility="Column"
+                    GridLinesVisibility="All"
+                    CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False"
+                    SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding Rank}" Width="60" />
+                    <DataGridTextColumn Header="Имя" Binding="{Binding PlayerName}" Width="160" />
+                    <DataGridTextColumn Header="Время" Binding="{Binding TimeDisplay}" Width="90" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </TabItem>
+    </TabControl>
+</Window>

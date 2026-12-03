@@ -3,9 +3,9 @@ using System.Reflection;
 namespace MinesweeperNativeForms
 {
     /// <summary>
-    /// Доступ к встроенным PNG-ассетам.
+    /// Доступ к встроенным PNG-ассетам (Resources.*.png).
     /// </summary>
-    internal static class Assets
+    internal static class PngResources
     {
         /// <summary>Возвращает содержимое встроенного PNG из Resources.</summary>
         /// <param name="name">Имя файла без расширения, например "smiley".</param>

@@ -17,7 +17,13 @@
             }
 
             Eto.Platform.Initialize(Eto.Platforms.WinForms);
-            new Eto.Forms.Application().Run(new MainForm());
+
+            var assets = new EtoAssets();
+            var recordStore = new MinesweeperCore.Infrastructure.JsonRecordStore();
+            var engine = new MinesweeperCore.Engine.GameEngine(
+                new MinesweeperCore.Infrastructure.SystemRandomProvider(), recordStore);
+
+            new Eto.Forms.Application().Run(new MainForm(assets, recordStore, engine));
         }
     }
 }

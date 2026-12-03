@@ -1,11 +1,87 @@
-﻿<Page x:Class="MinesweeperUno.MainPage"
+<Page x:Class="MinesweeperUno.MainPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:local="using:MinesweeperUno"
       Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-  <ScrollViewer IsTabStop="True">
-    <Grid>
-      <Image Source="ms-appx:///Assets/smiley.png" Width="32" Height="32" />
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" /> <!-- MenuBar -->
+      <RowDefinition Height="48" />   <!-- TopPanel -->
+      <RowDefinition Height="Auto" /> <!-- Board -->
+    </Grid.RowDefinitions>
+
+    <!-- Фирменное меню Uno (MenuBar пакета) -->
+    <MenuBar Grid.Row="0">
+      <MenuBarItem Title="Игра">
+        <MenuFlyoutItem Text="Новая игра" Click="OnNewGameClick" />
+        <MenuFlyoutSeparator />
+        <MenuFlyoutItem Text="Новичок" Click="OnBeginnerClick" />
+        <MenuFlyoutItem Text="Любитель" Click="OnIntermediateClick" />
+        <MenuFlyoutItem Text="Профессионал" Click="OnExpertClick" />
+        <MenuFlyoutSeparator />
+        <MenuFlyoutItem Text="Выход" Click="OnExitClick" />
+      </MenuBarItem>
+      <MenuBarItem Title="Справка">
+        <MenuFlyoutItem Text="Лучшие результаты" Click="OnRecordsClick" />
+        <MenuFlyoutSeparator />
+        <MenuFlyoutItem Text="Управление" Click="OnControlsClick" />
+        <MenuFlyoutSeparator />
+        <MenuFlyoutItem Text="О программе" Click="OnAboutClick" />
+      </MenuBarItem>
+    </MenuBar>
+
+    <!-- Верхняя панель: LED-счётчик мин | Смайлик | LED-таймер -->
+    <Grid Grid.Row="1" Background="{ThemeResource LayerFillColorDefaultBrush}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <!-- Счётчик мин -->
+      <ItemsControl Grid.Column="0" ItemsSource="{x:Bind Vm.MineCounter.Digits, Mode=OneWay}"
+                    Margin="10,8,0,0">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Image Source="{Binding}" Width="24" Height="32" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- Смайлик-кнопка -->
+      <Button Grid.Column="1" Width="32" Height="32" HorizontalAlignment="Center" Margin="0,8,0,0"
+              Padding="2" Click="OnSmileyClick" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+        <Image Source="{x:Bind Vm.SmileyImage, Mode=OneWay}" Width="28" Height="28" />
+      </Button>
+
+      <!-- Таймер -->
+      <ItemsControl Grid.Column="2" ItemsSource="{x:Bind Vm.TimerDisplay.Digits, Mode=OneWay}"
+                    Margin="0,8,10,0">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Image Source="{Binding}" Width="24" Height="32" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
     </Grid>
-  </ScrollViewer>
+
+    <!-- Игровое поле: клетки 24×24 вплотную (собирается в коде, UniformGrid
+         в WinUI/Uno нет). Панель без отступов — клетки стыкуются вплотную. -->
+    <Border x:Name="BoardHost" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Top"
+            BorderThickness="0" Padding="0" Margin="0"
+            PointerPressed="OnBoardPointerPressed"
+            PointerReleased="OnBoardPointerReleased"
+            PointerExited="OnBoardPointerExited"
+            RightTapped="OnBoardRightTapped" />
+  </Grid>
 </Page>
